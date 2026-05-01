@@ -1,6 +1,17 @@
+import { useAuth } from "./AuthContext";
+
 /** Button that attempts to use the token in context when clicked */
 export default function Tablet() {
-  // TODO: call authenticate when form is submitted
+  const { authenticate, error, setError } = useAuth();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await authenticate();
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <section>
@@ -16,7 +27,8 @@ export default function Tablet() {
       <p>
         It holds out a rectangular stone tablet carved with an intricate design.
       </p>
-      <form>
+      {error && <p className="error">{error}</p>}
+      <form onSubmit={handleSubmit}>
         <button>Place your palm upon the tablet.</button>
       </form>
     </section>

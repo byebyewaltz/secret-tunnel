@@ -1,6 +1,17 @@
+import { useAuth } from "./AuthContext";
+
 /** Users can enter their name to receive a token from the API. */
 export default function Entrance() {
-  // TODO: call signup when form is submitted
+  const { signup, error, setError } = useAuth();
+
+  const handleSubmit = async (formData) => {
+    try {
+      const name = formData.get("name");
+      await signup(name);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <>
@@ -15,10 +26,11 @@ export default function Entrance() {
         fixed on you. The one on the left opens its mouth, and with a deep,
         rumbling voice, it asks, "Who approaches? Speak your name."
       </p>
-      <form>
+      {error && <p className="error">{error}</p>}
+      <form action={handleSubmit}>
         <label>
           Name
-          <input name="name" />
+          <input name="name" required />
         </label>
         <button>Respond</button>
       </form>
